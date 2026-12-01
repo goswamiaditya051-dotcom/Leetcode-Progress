@@ -1,51 +1,41 @@
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-    
-    ListNode temp = headA;
-    ListNode temp2 = headB;
-    int length1 = 0;
-    int length2 = 0;
+        int length1 = 0;
+        int length2 = 0;
+        ListNode temp1 = headA;
+        ListNode temp2 = headB;
 
-    while(temp!=null) // Finding the length of the 1st list 
-    {
-        length1++;
-        temp = temp.next;
-    }
-
-    temp = headB;
-    
-
-    while(temp2!=null) // finding length of the 2nd list
-    {
-        length2++;
-        temp2 = temp2.next;
-    }
-    
-    temp = headA;
-    temp2 = headB;
-
-    int n = Math.abs(length2-length1);
-
-    if(length1>length2)
-    {
-        for(int i = 0; i<n; i++)
+        while(temp1!=null)
         {
-            temp = temp.next;
+            length1++;
+            temp1 = temp1.next;
         }
-    }
-    else{
-        // temp = headB;
-        for(int i = 0; i<n; i++)
+        while(temp2!=null)
         {
+            length2++;
             temp2 = temp2.next;
         }
-    }
+        temp1 = headA;
+        temp2 = headB;
+        if(length1>length2)
+        {
+            for(int i = 0; i<length1-length2; i++)
+            {
+                temp1 = temp1.next;
+            }
+        }
+        else{
+            for(int i = 0; i<length2-length1; i++)
+            {
+                temp2 = temp2.next;
+            }
+        }
 
-    while(temp!=temp2)
-    {
-        temp = temp.next;
-        temp2 = temp2.next;
-    }
-    return temp;
+        while(temp1 != temp2)
+        {
+            temp1 = temp1.next;
+            temp2 = temp2.next;
+        }
+        return temp1;
     }
 }
