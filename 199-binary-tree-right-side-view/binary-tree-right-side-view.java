@@ -1,43 +1,28 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
+
 class Solution {
     public List<Integer> rightSideView(TreeNode root) {
         List<Integer> list = new ArrayList<>();
-        if(root==null) return list;
-        int n = levels(root);
-        int [] ans = new int[n];
-
-        dfs(root,0,ans);
+        int n = level(root);
+        int arr[] = new int[n];
+        dfs(root,arr,0);
         
-        for(int ele : ans)
+        for(int ele : arr)
         {
             list.add(ele);
         }
         return list;
 
     }
-    public static int levels(TreeNode root){
-        if(root==null) return 0;
-        return 1 + Math.max( levels(root.left ), levels(root.right));
+    public void dfs(TreeNode root,int []arr,int level){
+        if(root==null) return;
+        arr[level] = root.val;
+        dfs(root.left,arr,level+1);
+        dfs(root.right,arr,level+1);
     }
-    public static void dfs(TreeNode root,int levels,int []arr)
-    {
-        if( root==null ) return;
-        arr[levels] = root.val;
-        dfs(root.left,levels+1,arr);
-        dfs(root.right,levels+1,arr);
+    public int level(TreeNode root){
+        if(root==null ) return 0;
+        int leftlevel = level(root.left);
+        int rightlevel = level(root.right);
+        return 1+Math.max(leftlevel,rightlevel);
     }
 }
