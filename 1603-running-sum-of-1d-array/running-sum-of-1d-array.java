@@ -1,11 +1,11 @@
 class Solution {
-    public int[] runningSum(int[] nums) {
+    public int[] runningSum(int[] arr) {
+        int pre[] = new int[arr.length];
 
-        int[]pre = new int[nums.length];
-        pre[0] = nums[0];
-        for(int i = 1; i<nums.length; i++)
+        pre[0] = arr[0];
+        for(int i = 1; i<arr.length; i++)
         {
-            pre[i] = pre[i-1] + nums[i];
+            pre[i] = pre[i-1] + arr[i];
         }
         return pre;
     }
