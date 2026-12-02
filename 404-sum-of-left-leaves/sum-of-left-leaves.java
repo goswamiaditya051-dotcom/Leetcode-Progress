@@ -15,29 +15,26 @@
  */
 class Solution {
     public int sumOfLeftLeaves(TreeNode root) {
-        int l = level(root);
-        int []arr = new int[l];
-
-        dfs(root,0,arr);
-
+        int n = level(root);
+        int []arr = new int[n];
         int sum = 0;
-
+        dfs(root,arr,0);
         for(int i = 0; i<arr.length; i++)
         {
             sum = sum + arr[i];
         }
         return sum;
     }
+    public void dfs(TreeNode root,int[]arr,int level){
+        if(root==null) return;
+        if(root.left!=null && root.left.right==null && root.left.left==null ) arr[level] += root.left.val;
+        dfs(root.right,arr,level+1);
+        dfs(root.left,arr,level+1);
+    }
     public int level(TreeNode root){
         if(root==null) return 0;
         int leftlevel = level(root.left);
         int rightlevel = level(root.right);
         return 1 + Math.max(leftlevel,rightlevel);
-    }
-    public void dfs(TreeNode root,int level,int[]arr){
-        if(root==null) return;
-        if(root.left!=null && root.left.left==null && root.left.right==null ) arr[level] += root.left.val;
-        dfs(root.right,level+1,arr);
-        dfs(root.left,level+1,arr);
     }
 }
