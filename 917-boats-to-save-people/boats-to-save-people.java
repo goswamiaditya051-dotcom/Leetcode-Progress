@@ -1,6 +1,5 @@
 class Solution {
     public int numRescueBoats(int[] people, int limit) {
-        int sum = 0;
         Arrays.sort(people);
         int n = people.length;
         int count = 0;
