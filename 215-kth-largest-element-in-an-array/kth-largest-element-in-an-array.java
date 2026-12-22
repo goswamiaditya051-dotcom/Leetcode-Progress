@@ -1,35 +1,53 @@
 class Solution {
     public int findKthLargest(int[] arr, int k) {
-        return quickSelect(arr, 0, arr.length - 1, k);
-    }
+        int target = arr.length-k;
+        return quickSort(arr,0,arr.length-1,target);
 
-    private int quickSelect(int[] arr, int low, int high, int k) {
-        int pi = partition(arr, low, high); // pi+1th smallest element
-        if (pi + 1 == k) {
-            return arr[pi];
-        } else if (pi + 1 < k) {
-            return quickSelect(arr, pi + 1, high, k);
-        } else
-            return quickSelect(arr, low, pi - 1, k);
     }
-
-    private int partition(int[] arr, int low, int high) {
+    public int quickSort(int[]arr,int low,int high,int k){
+        if(low==high) return arr[low];
+        int p = partition(arr,low,high);
+        if(p<k)
+        {
+            return quickSort(arr,p+1,high,k);
+        }
+        else if(p>k)
+        {
+            return quickSort(arr,low,p-1,k);
+        }
+        else{
+            return arr[p];
+        } 
+    }
+    public int partition(int[]arr,int low,int high){
         int pivot = arr[high];
-        int i = low, j = high - 1;
-        while (i <= j) {
-            if (arr[i] >= pivot)
+        int i = low;
+        int j = high-1;
+
+        while(i<=j){
+
+            if(arr[i]<=pivot)
+            {
                 i++;
-            else if (arr[j] < pivot)
+            }
+            else if(arr[j] > pivot)
+            {
                 j--;
-            else {
+            }
+            else{
                 int temp = arr[i];
                 arr[i] = arr[j];
                 arr[j] = temp;
+                i++;
+                j--;
             }
         }
-        int temp = arr[i];
-        arr[i] = arr[high];
-        arr[high] = temp;
+
+        int temp = arr[high];
+        arr[high] = arr[i];
+        arr[i] = temp;
+
         return i;
+
     }
 }
